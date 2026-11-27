@@ -1,0 +1,348 @@
+/* ==========================================================
+   Global styles: colours, fonts, base elements and shared
+   helpers (container, section headings, buttons, tags).
+   Component styles live in src/styles/.
+   ========================================================== */
+
+:root {
+  /* Colours */
+  --bg: #0a0b0d;
+  --bg-soft: #0f1114;
+  --surface: #14171b;
+  --surface-hover: #181c21;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --text: #e9ebee;
+  --text-muted: #9ba1a9;
+  --text-faint: #6b717a;
+
+  --accent: #5fd4bd;
+  --accent-soft: rgba(95, 212, 189, 0.12);
+  --accent-border: rgba(95, 212, 189, 0.3);
+
+  /* Project label colours */
+  --label-professional: #5fd4bd;
+  --label-personal: #e5b567;
+  --label-concept: #a7b0ff;
+
+  /* Small details (hover backgrounds, glows, etc.) */
+  --nav-bg: rgba(10, 11, 13, 0.82);
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --chip-bg: rgba(255, 255, 255, 0.03);
+  --border-hover: rgba(255, 255, 255, 0.3);
+  --btn-primary-hover: #ffffff;
+  --glow: rgba(95, 212, 189, 0.1);
+  --preview-glow: rgba(229, 181, 103, 0.12);
+  --initials: rgba(255, 255, 255, 0.14);
+  --badge-bg: rgba(20, 23, 27, 0.9);
+
+  color-scheme: dark;
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container: 1160px;
+  --gutter: 24px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --nav-height: 68px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Light theme ----------
+   Same variable names with light values. The ThemeToggle button
+   switches between themes by setting data-theme="light" on <html>. */
+
+[data-theme='light'] {
+  --bg: #f7f8fa;
+  --bg-soft: #eff1f4;
+  --surface: #ffffff;
+  --surface-hover: #fbfcfd;
+  --border: rgba(15, 17, 21, 0.09);
+  --border-strong: rgba(15, 17, 21, 0.16);
+
+  --text: #111418;
+  --text-muted: #4f5661;
+  --text-faint: #737a85;
+
+  --accent: #0d8a75;
+  --accent-soft: rgba(13, 138, 117, 0.1);
+  --accent-border: rgba(13, 138, 117, 0.35);
+
+  --label-professional: #0d8a75;
+  --label-personal: #a3690c;
+  --label-concept: #4f58c9;
+
+  --nav-bg: rgba(247, 248, 250, 0.85);
+  --hover-bg: rgba(15, 17, 21, 0.05);
+  --chip-bg: rgba(15, 17, 21, 0.03);
+  --border-hover: rgba(15, 17, 21, 0.3);
+  --btn-primary-hover: #000000;
+  --glow: rgba(13, 138, 117, 0.08);
+  --preview-glow: rgba(163, 105, 12, 0.1);
+  --initials: rgba(15, 17, 21, 0.12);
+  --badge-bg: rgba(255, 255, 255, 0.92);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Stops the sticky navbar from covering section titles */
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Smooth colour change when switching themes */
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.about__text{
+  text-align: justify;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ---------- Layout helpers ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding: 112px 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 44px);
+  max-width: 640px;
+}
+
+.section-subtitle {
+  margin-top: 14px;
+  max-width: 560px;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn svg {
+  transition: transform 0.2s ease;
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-hover);
+  background: var(--hover-bg);
+}
+
+/* ---------- Tags ---------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--chip-bg);
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Hides text visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Scroll reveal animation ----------
+   Elements fade up gently when they enter the screen.
+   See src/hooks/useReveal.js */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 16px;
+    --nav-height: 60px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+  }
+}

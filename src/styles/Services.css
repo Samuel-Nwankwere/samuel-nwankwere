@@ -1,0 +1,89 @@
+.services {
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+/* 6-column grid: the first 3 cards take 2 columns each,
+   the last 2 cards take 3 columns each. This keeps 5 cards balanced. */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.service-card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.service-card:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.service-card__number {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.service-card__title {
+  margin-top: 36px;
+  font-size: 19px;
+}
+
+.service-card__text {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+@media (max-width: 960px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-card,
+  .service-card:nth-child(n + 4) {
+    grid-column: span 1;
+  }
+
+  .service-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card:last-child {
+    grid-column: span 1;
+  }
+
+  .service-card {
+    padding: 24px;
+  }
+
+  .service-card__title {
+    margin-top: 20px;
+  }
+}
