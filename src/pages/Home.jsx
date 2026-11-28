@@ -13,10 +13,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <About />
         <Projects />
         <Services />
         <Skills />
-        <About />
+        
         <Contact />
       </main>
       <Footer />
