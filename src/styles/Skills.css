@@ -3,23 +3,42 @@
   background: var(--bg-soft);
 }
 
-/* Skill groups share one bordered box with dividing lines */
+/* Skill groups share one bordered box with dividing lines.
+   The 1px gap shows the border colour behind the cards, which draws
+   the dividing lines automatically for any number of columns. */
 .skills__groups {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--border);
   overflow: hidden;
 }
 
 .skill-group {
+  display: flex;
+  flex-direction: column;
   padding: 28px 24px;
-  border-left: 1px solid var(--border);
+  background: var(--surface);
 }
 
-.skill-group:first-child {
-  border-left: none;
+.skill-group__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.skill-group__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--hover-bg);
+  color: var(--text-muted);
 }
 
 .skill-group__title {
@@ -28,7 +47,7 @@
 }
 
 .skill-group__note {
-  margin-top: 4px;
+  margin-top: 2px;
   color: var(--text-faint);
   font-size: 13px;
 }
@@ -44,6 +63,13 @@
   color: var(--text);
   height: 32px;
   font-size: 14px;
+}
+
+.skill-group__description {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 
 /* ---------- Workflow ---------- */
@@ -107,43 +133,25 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1080px) {
-  .skills__groups {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .skill-group {
-    border-left: none;
-    border-top: 1px solid var(--border);
-  }
-
-  /* Vertical dividers between columns */
-  .skill-group:not(:nth-child(3n + 1)) {
-    border-left: 1px solid var(--border);
-  }
-
-  .skill-group:nth-child(-n + 3) {
-    border-top: none;
-  }
-
   .workflow {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
+  .skills__groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
   .skills__groups {
     grid-template-columns: 1fr;
   }
 
-  .skill-group,
-  .skill-group:not(:nth-child(3n + 1)) {
-    border-left: none;
-    border-top: 1px solid var(--border);
-  }
-
-  .skill-group:first-child {
-    border-top: none;
+  .skill-group {
+    padding: 24px 20px;
   }
 
   .workflow__steps {

@@ -16,9 +16,9 @@ export default function Hero() {
 
           <p className="hero__role">
             {site.title}
-            <span className="hero__role-detail">Websites · Web applications · WordPress</span>
+           
           </p>
-
+           <span className="hero__role-detail">Websites · Web applications · WordPress</span>
           <p className="hero__intro">
             I help businesses and individuals turn ideas into functional digital experiences. From a
             business website to a custom web application, I focus on understanding the problem,
