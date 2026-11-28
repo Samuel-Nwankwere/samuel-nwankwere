@@ -33,25 +33,60 @@
   line-height: 1;
 }
 
-.hero__roles {
+.hero__role {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
   margin-top: 24px;
   color: var(--text);
-  font-size: clamp(16px, 1.8vw, 19px);
-  font-weight: 500;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.hero__roles li:not(:last-child)::after {
-  content: '/';
-  margin: 0 12px;
+.hero__role-detail {
   color: var(--text-faint);
+  font-size: 15px;
   font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* "I work with ..." row */
+.hero__audience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 24px;
+}
+
+.hero__audience-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.hero__audience ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero__audience li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--chip-bg);
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .hero__intro {
   margin-top: 20px;
-  max-width: 540px;
+  max-width: 580px;
   color: var(--text-muted);
   font-size: 18px;
 }

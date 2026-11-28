@@ -45,8 +45,8 @@ export default function Navbar() {
             </li>
           ))}
           <li className="navbar__cta-mobile">
-            <a href={`mailto:${site.email}`} className="btn btn-primary" onClick={closeMenu}>
-              Email me
+            <a href="#contact" className="btn btn-primary" onClick={closeMenu}>
+              Start a project
             </a>
           </li>
         </ul>
@@ -54,7 +54,7 @@ export default function Navbar() {
         <ThemeToggle />
 
         <a href="#contact" className="btn btn-secondary navbar__cta">
-          Get in touch
+          Start a project
         </a>
 
         <button

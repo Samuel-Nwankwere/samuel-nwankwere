@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nwankwere Samuel — Frontend &amp; Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Nwankwere Samuel, a frontend, web and WordPress developer building modern, responsive and user-focused websites with React and JavaScript."
+    />
+    <meta name="author" content="Nwankwere Samuel" />
+    <meta name="theme-color" content="#0a0b0d" />
+
+    <!-- Social sharing previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nwankwere Samuel — Frontend & Web Developer" />
+    <meta
+      property="og:description"
+      content="Frontend, web and WordPress developer building modern, responsive websites and interfaces."
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Sets the saved theme before the page appears, to avoid a flash of the wrong colours -->
+    <script>
+      try {
+        var saved = localStorage.getItem('theme')
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+        document.documentElement.dataset.theme = saved || (prefersLight ? 'light' : 'dark')
+      } catch (e) {}
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

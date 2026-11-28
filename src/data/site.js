@@ -4,7 +4,7 @@ export const site = {
   name: 'Nwankwere Samuel',
   shortName: 'Samuel',
   initials: 'NS',
-  title: 'Frontend Developer | Web Developer | WordPress Developer',
+  title: 'Web Developer & Frontend Engineer',
   profileImage: profilePhoto,
 
   email: 'samuelnwankwere@gmail.com',
@@ -18,6 +18,7 @@ export const site = {
 export const navLinks = [
   { label: 'Work', href: '#projects' },
   { label: 'Services', href: '#services' },
+  { label: 'Process', href: '#process' },
   { label: 'Skills', href: '#skills' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },

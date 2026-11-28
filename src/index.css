@@ -37,6 +37,10 @@
   --initials: rgba(255, 255, 255, 0.14);
   --badge-bg: rgba(20, 23, 27, 0.9);
 
+  /* Form error colour */
+  --danger: #f08a7e;
+  --danger-soft: rgba(240, 138, 126, 0.12);
+
   color-scheme: dark;
 
   /* Fonts */
@@ -87,6 +91,9 @@
   --initials: rgba(15, 17, 21, 0.12);
   --badge-bg: rgba(255, 255, 255, 0.92);
 
+  --danger: #c2392b;
+  --danger-soft: rgba(194, 57, 43, 0.08);
+
   color-scheme: light;
 }
 
@@ -124,7 +131,6 @@ h3,
 h4,
 p {
   margin: 0;
-
 }
 
 h1,

@@ -1,0 +1,246 @@
+.process {
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Steps (desktop: 4 columns joined by a line) ---------- */
+
+.process__steps {
+  --marker: 44px; /* size of the numbered circles */
+  --gap: 20px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line runs from the centre of the first circle to the centre of the last one.
+   Each column is (100% - 3 gaps) / 4 wide, so the line stops one column-width
+   (minus half a circle) before the right edge. */
+.process__steps::before,
+.process__steps::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--marker) / 2);
+  left: calc(var(--marker) / 2);
+  right: calc((100% - 3 * var(--gap)) / 4 - var(--marker) / 2);
+  height: 1px;
+}
+
+/* Grey base line */
+.process__steps::before {
+  background: var(--border-strong);
+}
+
+/* Accent line that "draws" across when the section scrolls into view */
+.process__steps::after {
+  background: linear-gradient(90deg, var(--accent), var(--accent-border));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease) 0.2s;
+}
+
+/* We animate the parts ourselves, so keep the list itself still */
+.process__steps.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.process__steps.is-visible::after {
+  transform: scaleX(1);
+}
+
+.process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Numbered circle */
+.process-step__marker {
+  position: relative;
+  z-index: 1; /* sits on top of the line */
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text-faint);
+  transition:
+    border-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+  /* Lights up when the line reaches it */
+  transition-delay: calc(0.2s + var(--step) * 0.45s);
+}
+
+.process-step__number {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.is-visible .process-step__marker {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+/* Card */
+.process-step__card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+
+  /* Hidden until the section is visible, then appears one after another */
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease),
+    border-color 0.25s ease;
+  transition-delay: calc(0.15s + var(--step) * 0.15s), calc(0.15s + var(--step) * 0.15s), 0s;
+}
+
+.is-visible .process-step__card {
+  opacity: 1;
+  transform: none;
+}
+
+.process-step__card:hover {
+  border-color: var(--accent-border);
+}
+
+.process-step__title {
+  font-size: 19px;
+}
+
+.process-step__text {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.process-step__outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.process-step__outcome-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Call to action under the steps ---------- */
+
+.process__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 48px;
+  color: var(--text-muted);
+}
+
+/* ---------- Mobile & tablet: vertical timeline ---------- */
+
+@media (max-width: 900px) {
+  .process__steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* The line now runs down the left side */
+  .process__steps::before,
+  .process__steps::after {
+    top: calc(var(--marker) / 2);
+    bottom: calc(var(--marker) / 2);
+    left: calc(var(--marker) / 2);
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .process__steps::after {
+    background: linear-gradient(180deg, var(--accent), var(--accent-border));
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .process__steps.is-visible::after {
+    transform: scaleY(1);
+  }
+
+  .process-step {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .process-step__marker {
+    flex-shrink: 0;
+  }
+
+  .process__cta {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .process__steps {
+    --marker: 38px;
+  }
+
+  .process-step {
+    gap: 12px;
+  }
+
+  .process-step__card {
+    padding: 20px 18px;
+  }
+
+  .process__cta {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+
+/* No animation for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .process__steps::after,
+  .process-step__marker,
+  .process-step__card {
+    transition: none;
+  }
+
+  .process__steps::after {
+    transform: none;
+  }
+
+  .process-step__card {
+    opacity: 1;
+    transform: none;
+  }
+}

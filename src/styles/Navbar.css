@@ -104,7 +104,7 @@
 
 /* ---------- Mobile menu ---------- */
 
-@media (max-width: 860px) {
+@media (max-width: 1020px) {
   .navbar__inner {
     gap: 8px;
   }

@@ -2,11 +2,17 @@
   border-top: 1px solid var(--border);
 }
 
+/* Desktop: intro and direct links on the left, form on the right.
+   Mobile: intro, then form, then direct links (see bottom of file). */
 .contact__panel {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'intro  form'
+    'direct form';
+  gap: 40px 56px;
+  align-items: start;
   padding: 56px;
   border-radius: 24px;
   border: 1px solid var(--border);
@@ -15,25 +21,50 @@
     var(--surface);
 }
 
+.contact__intro {
+  grid-area: intro;
+}
+
+.contact__form {
+  grid-area: form;
+}
+
+.contact__direct {
+  grid-area: direct;
+}
+
 .contact__title {
-  font-size: clamp(32px, 4.6vw, 52px);
+  font-size: clamp(32px, 4.2vw, 48px);
   letter-spacing: -0.03em;
 }
 
-.contact__button {
-  margin-top: 32px;
+.contact__text {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.contact__direct-label {
+  margin-bottom: 14px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .contact__links {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
+
+/* ---------- Direct contact links ---------- */
 
 .contact-link {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 18px;
+  gap: 14px;
+  padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--bg-soft);
@@ -51,11 +82,16 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   background: var(--hover-bg);
   color: var(--text);
+}
+
+.contact-link__icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 .contact-link__text {
@@ -66,7 +102,7 @@
 
 .contact-link__label {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .contact-link__value {
@@ -75,7 +111,7 @@
   white-space: nowrap;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .contact-link__arrow {
@@ -91,21 +127,326 @@
   transform: translate(2px, -2px);
 }
 
-@media (max-width: 900px) {
+/* ---------- Enquiry form ---------- */
+
+.enquiry {
+  padding: 32px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.enquiry__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.field legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.field legend {
+  margin-bottom: 8px;
+}
+
+.field label span,
+.enquiry__note span {
+  color: var(--accent);
+}
+
+/* The "Not sure yet" text should stay normal colour */
+.field .checkbox span {
+  color: inherit;
+}
+
+.field input,
+.field select,
+.field textarea,
+.budget select,
+.budget input[type='text'] {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px; /* 16px+ on mobile, see below, to stop iOS zooming */
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  /* Custom arrow (uses the muted text colour) */
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.field ::placeholder {
+  color: var(--text-faint);
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--border-hover);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field input:disabled,
+.field select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Error state */
+.field--invalid input,
+.field--invalid select,
+.field--invalid textarea {
+  border-color: var(--danger);
+}
+
+.field--invalid input:focus,
+.field--invalid select:focus,
+.field--invalid textarea:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.field__error {
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Budget: currency + amount + "Not sure yet" in one row */
+.budget {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400 !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Hidden spam trap field */
+.enquiry__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.enquiry__alert {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.enquiry__alert a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.enquiry__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.enquiry__note {
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.enquiry__submit {
+  min-width: 170px;
+}
+
+.enquiry__submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success message */
+.enquiry--success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 48px 32px;
+}
+
+.enquiry__success-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.enquiry__success-title {
+  font-size: 22px;
+}
+
+.enquiry__success-text {
+  max-width: 440px;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+}
+
+.enquiry__success-text strong {
+  color: var(--text);
+  font-weight: 500;
+  word-break: break-all;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
   .contact__panel {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 40px;
     padding: 40px 32px;
+    grid-template-areas:
+      'intro'
+      'form'
+      'direct';
+    grid-template-rows: auto;
   }
 }
 
 @media (max-width: 600px) {
   .contact__panel {
-    padding: 32px 20px;
+    padding: 28px 16px;
     border-radius: 20px;
   }
 
-  .contact__button {
+  .enquiry {
+    padding: 20px 16px;
+  }
+
+  .enquiry__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field input,
+  .field select,
+  .field textarea,
+  .budget select,
+  .budget input[type='text'] {
+    font-size: 16px; /* prevents iOS from zooming in on focus */
+  }
+
+  .budget {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .budget .checkbox {
+    grid-column: 1 / -1;
+  }
+
+  .enquiry__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .enquiry__submit {
     width: 100%;
+  }
+
+  .enquiry__note {
+    text-align: center;
+  }
+
+  .contact__text {
+    font-size: 16px;
   }
 }

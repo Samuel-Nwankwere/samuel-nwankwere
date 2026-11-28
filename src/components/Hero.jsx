@@ -1,8 +1,9 @@
-import { site } from "../data/site.js";
-import { ArrowRightIcon, GitHubIcon, LinkedInIcon, WhatsAppIcon } from "./Icons.jsx";
-import "../styles/Hero.css";
+import { site } from '../data/site.js'
+import { ArrowRightIcon, GitHubIcon, LinkedInIcon, WhatsAppIcon } from './Icons.jsx'
+import '../styles/Hero.css'
 
-const roles = ["Frontend Developer", "Web Developer", "WordPress Developer"];
+// Who I build for (shown under the introduction)
+const audiences = ['Individuals', 'Startups', 'Small businesses', 'Organisations']
 
 export default function Hero() {
   return (
@@ -13,52 +14,48 @@ export default function Hero() {
 
           <h1 className="hero__name">{site.name}</h1>
 
-          <ul className="hero__roles" aria-label="Professional title">
-            {roles.map((role) => (
-              <li key={role}>{role}</li>
-            ))}
-          </ul>
-
-          <p className="hero__intro">
-            I build modern, responsive and user-focused websites and interfaces
-            with React, JavaScript and WordPress, from first idea to live
-            deployment.
+          <p className="hero__role">
+            {site.title}
+            <span className="hero__role-detail">Websites · Web applications · WordPress</span>
           </p>
 
+          <p className="hero__intro">
+            I help businesses and individuals turn ideas into functional digital experiences. From a
+            business website to a custom web application, I focus on understanding the problem,
+            choosing the right approach and building solutions that work.
+          </p>
+
+          <div className="hero__audience">
+            <span className="hero__audience-label">I work with</span>
+            <ul>
+              {audiences.map((audience) => (
+                <li key={audience}>{audience}</li>
+              ))}
+            </ul>
+          </div>
+
           <div className="hero__actions">
-            <a href="#projects" className="btn btn-primary">
-              View my projects <ArrowRightIcon />
+            <a href="#contact" className="btn btn-primary">
+              Start a project <ArrowRightIcon />
             </a>
-            <a href="#contact" className="btn btn-secondary">
-              Contact me
+            <a href="#projects" className="btn btn-secondary">
+              View my work
             </a>
           </div>
 
           <div className="hero__social">
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile"
-            >
+            <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
               <GitHubIcon size={18} />
             </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-            >
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
               <LinkedInIcon size={18} />
             </a>
-            <a
-              href={site.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-            >
-              <WhatsAppIcon size={18} />
-            </a>
+            {/* Only shows once you add your WhatsApp number in src/data/site.js */}
+            {site.whatsapp && (
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <WhatsAppIcon size={18} />
+              </a>
+            )}
             <span className="hero__social-line" aria-hidden="true" />
             <a href={`mailto:${site.email}`} className="hero__email">
               {site.email}
@@ -69,12 +66,7 @@ export default function Hero() {
         <div className="hero__visual">
           <div className="hero__photo">
             {site.profileImage ? (
-              <img
-                src={site.profileImage}
-                alt={`Portrait of ${site.name}`}
-                width="440"
-                height="540"
-              />
+              <img src={site.profileImage} alt={`Portrait of ${site.name}`} width="440" height="540" />
             ) : (
               // Shown until a profile picture is added in src/data/site.js
               <span className="hero__photo-initials" aria-hidden="true">
@@ -89,5 +81,5 @@ export default function Hero() {
         </div>
       </div>
     </section>
-  );
+  )
 }

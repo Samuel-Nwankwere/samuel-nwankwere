@@ -1,0 +1,111 @@
+.contact {
+  border-top: 1px solid var(--border);
+}
+
+.contact__panel {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+  padding: 56px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 0% 0%, var(--glow), transparent 50%),
+    var(--surface);
+}
+
+.contact__title {
+  font-size: clamp(32px, 4.6vw, 52px);
+  letter-spacing: -0.03em;
+}
+
+.contact__button {
+  margin-top: 32px;
+}
+
+.contact__links {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.contact-link:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-hover);
+}
+
+.contact-link__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--hover-bg);
+  color: var(--text);
+}
+
+.contact-link__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* lets long text shrink instead of overflowing */
+}
+
+.contact-link__label {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.contact-link__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.contact-link__arrow {
+  margin-left: auto;
+  color: var(--text-faint);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.contact-link:hover .contact-link__arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 900px) {
+  .contact__panel {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact__panel {
+    padding: 32px 20px;
+    border-radius: 20px;
+  }
+
+  .contact__button {
+    width: 100%;
+  }
+}

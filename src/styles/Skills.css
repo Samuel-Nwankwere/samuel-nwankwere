@@ -1,5 +1,6 @@
 .skills {
   border-top: 1px solid var(--border);
+  background: var(--bg-soft);
 }
 
 /* Skill groups share one bordered box with dividing lines */

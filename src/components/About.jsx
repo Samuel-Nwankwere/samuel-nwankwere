@@ -15,8 +15,8 @@ export default function About() {
         </div>
 
         <div className="about__text">
-          <p>
-            I'm Nwankwere Samuel, a frontend and web developer passionate about building modern,
+          <p className="about__lead">
+            I'm Nwankwere Samuel, a frontend engineer and web developer passionate about building modern,
             responsive and user-focused digital experiences. I've gained practical experience
             contributing to real-world platforms, developing web interfaces, building dashboards and
             creating independent projects.

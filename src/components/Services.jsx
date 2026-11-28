@@ -11,10 +11,10 @@ export default function Services() {
         <div className="section-header">
           <div>
             <p className="eyebrow">Services</p>
-            <h2 className="section-title">How I can help</h2>
+            <h2 className="section-title">What I can build for you</h2>
             <p className="section-subtitle">
-              Practical web development work, focused on clean code and interfaces that work well on
-              every screen.
+              Whether you need a new website, a custom web application or improvements to what you
+              already have, I focus on solutions that fit your goals, not just the latest tools.
             </p>
           </div>
         </div>

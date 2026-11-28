@@ -1,0 +1,50 @@
+.about {
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+/* The heading stays in view while you read the text (desktop only) */
+.about__intro {
+  position: sticky;
+  top: calc(var(--nav-height) + 40px);
+}
+
+.about__text {
+  display: grid;
+  gap: 20px;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.about__lead {
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about__intro {
+    position: static;
+  }
+
+  .about__lead {
+    font-size: 18px;
+  }
+
+  .about__text {
+    font-size: 16px;
+  }
+}
